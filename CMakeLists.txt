@@ -4,7 +4,14 @@ project(distributed_system LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(nlohmann_json REQUIRED)
+include(FetchContent)
+FetchContent_Declare(
+    nlohmann_json
+    URL https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz
+)
+
+FetchContent_MakeAvailable(nlhmann_json)
+
 
 add_library(raft_core
 src/Node/Node.cpp
@@ -22,7 +29,7 @@ target_link_libreries(raft_sim PRIVATE raft_core)
 add_executable(split_vote_demo Test/Test_split_vote.cpp)
 target_link_libraries(split_vote_demo PRIVATE raft_core)
 
-enable_testing();
+enable_testing()
 find_package(GTest_REQUIRED)
 add_executable(raft_test
 Test/Test_virtual_clock_and_messsage_queue.cpp
