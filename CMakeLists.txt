@@ -1,30 +1,33 @@
-cmake_minimum_required(VERSION 3.20)
-project(distributed_system LANGUAGE CXX)
+cmake_minimum_required( VERSION 3.14)
+project(distributed_system LANGUAGES CXX)
 
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+find_package(nlohmann_json REQUIRED)
 
-include(FetchContent)
-fetchContent_Declare(
-    googletest
-    URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.zip
+add_library(raft_core
+src/Node/Node.cpp
+src/Node/virtualClock.cpp
+src/Protocol/MessageQueue.cpp
+src/Protocol/MessageSerializer.cpp
+src/Raft/RaftNode/cpp)
 
-)
+target_include_directories(raft_core PUBLIC include)
+target_link_libraries(raft_core PUBLIC nlohmann_json::nlohmann_json)
 
-set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+add_executable(raft_sim src/main.cpp)
+target_link_libreries(raft_sim PRIVATE raft_core)
 
-fetchContent_MakeAvailable(googletest)
+add_executable(split_vote_demo Test/Test_split_vote.cpp)
+target_link_libraries(split_vote_demo PRIVATE raft_core)
 
+enable_testing();
+find_package(GTest_REQUIRED)
+add_executable(raft_test
+Test/Test_virtual_clock_and_messsage_queue.cpp
+Test/TEst_machine_node_state.cpp)
 
-enable_testing()
-add_executable(raft_test 
-tests/test_clock.cpp 
-tests/test_queue.cpp 
-tests/test_election.cpp)
-target_link_libraries(
-    raft_test 
-    PRIVATE 
-    raft_core 
-    GTest::gtest_main)
-
+target_link_libraries(raft_test PRIVATE raft_core GTest::gtest_main)
 include(GoogleTest)
-gtest_discover_tests(raft_test)
+gtest_disover_tests(raft_test)
