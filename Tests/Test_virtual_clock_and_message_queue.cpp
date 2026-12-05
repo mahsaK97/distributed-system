@@ -1,21 +1,41 @@
-Test(VirtualClockTest, StartsAtZeroAndAdvance)
+#include <gtest/gtest.h>
+#include "../../include/Node/VirtualClock.h"
+#include "../../include/Protocol/MessageQueue.h"
+
+TEST(VirtualClockTest, StartsAtZeroAndTicks)
 {
     VirtualClock clock;
     EXPECT_EQ(clock.now(), 0);
-    clock.advance(150);
-    EXPECT_EQ(clock.now(), 150);
+    clock.tick();
+    clock.tick();
+    clock.tick();
+    EXPECT_EQ(clock.now(), 3);
+
+    clock.reset();
+    EXPECT_EQ(clock.now(), 0);
 
 }
-TEST(MessageQueueTest, DeliversInTimeOrder)
+TEST(MessageQueueTest, DeliversInFifoOrder)
 {
     MessageQueue q;
-    q.push(Message{/*from*/1, /*to*/2, /*deliverat*/200});
-    q.psuh(Message{/*from*/3, /*to*/2, /*deliverat*/100});
+    EXPECT_TRUE(q.IsEmpty());
+    Message first{};
+    first.Header.message_id =1;
+    Message second{};
+    second.Header.message_id =2;
 
 
-auto first =q.popRaedy(/*now */150);
-ASSERT_TRUE(first.has_value());
-EXPECT_EQ(first->from,3);
-EXPECT_FALSE(q.popReady(150).has_value());
+    q.push(first);
+    q.push(second);
+
+
+    Message out{};
+    ASSERT_TRUE(q.pop(out));
+    EXPECT_EQ(out.Header.message_id, 1);
+    ASSERT_TRUE(q.pop(out));
+    EXPECT_EQ(out.Header.message_id, 2);
+
+    EXPECT_FALSE(q.pop(out));
+    EXPECT_TRUE(q.IsEmpty());
 
 }
