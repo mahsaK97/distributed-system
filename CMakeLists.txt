@@ -16,10 +16,10 @@ FetchContent_MakeAvailable(nlohmann_json)
 
 add_library(raft_core
 src/Node/Node.cpp
-src/Node/virtualClock.cpp
+src/Node/VirtualClock.cpp
 src/Protocol/MessageQueue.cpp
 src/Protocol/MessageSerializer.cpp
-src/Raft/RaftNode/cpp)
+src/Raft/RaftNode.cpp)
 
 target_include_directories(raft_core PUBLIC include)
 target_link_libraries(raft_core PUBLIC nlohmann_json::nlohmann_json)
@@ -33,8 +33,8 @@ target_link_libraries(split_vote_demo PRIVATE raft_core)
 enable_testing()
 find_package(GTest REQUIRED)
 add_executable(raft_test
-Test/Test_virtual_clock_and_messsage_queue.cpp
-Test/TEst_machine_node_state.cpp)
+Tests/Test_virtual_clock_and_message_queue.cpp
+Tests/Test_machine_node_state.cpp)
 
 target_link_libraries(raft_test PRIVATE raft_core GTest::gtest_main)
 include(GoogleTest)
