@@ -8,9 +8,10 @@ include(FetchContent)
 FetchContent_Declare(
     nlohmann_json
     URL https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 
-FetchContent_MakeAvailable(nlhmann_json)
+FetchContent_MakeAvailable(nlohmann_json)
 
 
 add_library(raft_core
@@ -24,17 +25,17 @@ target_include_directories(raft_core PUBLIC include)
 target_link_libraries(raft_core PUBLIC nlohmann_json::nlohmann_json)
 
 add_executable(raft_sim src/main.cpp)
-target_link_libreries(raft_sim PRIVATE raft_core)
+target_link_libraries(raft_sim PRIVATE raft_core)
 
 add_executable(split_vote_demo Test/Test_split_vote.cpp)
 target_link_libraries(split_vote_demo PRIVATE raft_core)
 
 enable_testing()
-find_package(GTest_REQUIRED)
+find_package(GTest REQUIRED)
 add_executable(raft_test
 Test/Test_virtual_clock_and_messsage_queue.cpp
 Test/TEst_machine_node_state.cpp)
 
 target_link_libraries(raft_test PRIVATE raft_core GTest::gtest_main)
 include(GoogleTest)
-gtest_disover_tests(raft_test)
+gtest_discover_tests(raft_test)
