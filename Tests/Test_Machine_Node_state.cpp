@@ -1,4 +1,8 @@
-Test(NodeTest, FollowerBecamecandidateAfterTimeout)
+#include <gtest/gtest.h>
+#include "../../include/Node/VirtualClock.h"
+#include "../../include/Protocol/MessageSerializer.h"
+
+TEST(NodeTest, FollowerBecamecandidateAfterTimeout)
 {
     VirtualClock clock;
     Node node(/*id*/ 1 /*peers*/ {2,3}, clock. /*electionTimeout*/ 300);
@@ -12,7 +16,7 @@ Test(NodeTest, FollowerBecamecandidateAfterTimeout)
 }
 
 
-TEST(NodeTest, GrantsVoteOnlyOncePerTerm);
+TEST(NodeTest, GrantsVoteOnlyOncePerTerm)
 {
     VirtualClock clock;
     Node node(1, {2,3}, clock, 300);
