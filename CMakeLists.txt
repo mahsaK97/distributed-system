@@ -27,14 +27,14 @@ target_link_libraries(raft_core PUBLIC nlohmann_json::nlohmann_json)
 add_executable(raft_sim src/main.cpp)
 target_link_libraries(raft_sim PRIVATE raft_core)
 
-add_executable(split_vote_demo Test/Test_split_vote.cpp)
+add_executable(split_vote_demo Tests/Test_split_vote.cpp)
 target_link_libraries(split_vote_demo PRIVATE raft_core)
 
 enable_testing()
 find_package(GTest REQUIRED)
 add_executable(raft_test
 Tests/Test_virtual_clock_and_message_queue.cpp
-Tests/Test_machine_node_state.cpp)
+Tests/Test_Machine_node_state.cpp)
 
 target_link_libraries(raft_test PRIVATE raft_core GTest::gtest_main)
 include(GoogleTest)
