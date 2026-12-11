@@ -34,7 +34,7 @@ enable_testing()
 find_package(GTest REQUIRED)
 add_executable(raft_test
 Tests/Test_virtual_clock_and_message_queue.cpp
-Tests/Test_Machine_node_state.cpp)
+Tests/Test_Machine_Node_state.cpp)
 
 target_link_libraries(raft_test PRIVATE raft_core GTest::gtest_main)
 include(GoogleTest)
