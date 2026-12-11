@@ -43,14 +43,14 @@ int main()
 
         RequestVoteReply reply = raftNodes[to].handleRequestVote(request, clock.now());
         raftNodes[from].handleRequestVoteReply(reply);
-    }
+    };
 
 
     auto broadcastRequestVote = [&](int candidateIndex)
     {
         for (size_t i = 0; i < nodes.size(); i++)
         {
-            if (static_cast<(int>(i) == candidateIndex)
+            if (static_cast<int>(i) == candidateIndex)
                 continue;
 
             sendVote(candidateIndex, static_cast<int>(i));
@@ -118,6 +118,8 @@ int main()
             leadercount++;
         }
 
+
+    }
         if (leadercount == 0)
         {
             std::cout << "OK: split vote, no leader after the first round" << std::endl;
@@ -127,10 +129,6 @@ int main()
         {
              std::cout << "FAIL: a leader was elected in the first round" << std::endl;
         }
-
-
-    }
-
 
     return 0;
 }
