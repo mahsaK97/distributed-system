@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
-#include "../../include/Node/VirtualClock.h"
-#include "../../include/Protocol/MessageQueue.h"
+#include  "Node/VirtualClock.h"
+#include "Protocol/MessageQueue.h"
 
 TEST(VirtualClockTest, StartsAtZeroAndTicks)
 {
