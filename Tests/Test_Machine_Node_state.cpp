@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
-#include "../../include/Node/VirtualClock.h"
-#include "../../include/Protocol/MessageSerializer.h"
+#include "Node/VirtualClock.h"
+#include "Protocol/MessageSerializer.h"
 
 TEST(NodeTest, FollowerBecamecandidateAfterTimeout)
 {
