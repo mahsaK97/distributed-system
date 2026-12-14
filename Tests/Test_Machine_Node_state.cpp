@@ -22,3 +22,12 @@ TEST(RaftNodeTest, GrantsVoteOnlyOncePerTerm)
     EXPECT_TRUE(raft.handleRequestVote(a,0).VoteGranted);
     EXPECT_FALSE(raft.handleRequestVote(b,0).VoteGranted);
 }
+
+TEST(ElectionTimeoutTest, ElectionTimeoutIsInRange)
+{
+    Node node(2, "192.168.20.3", 9002);
+
+    EXPECT_GE(node.getElectionTimeout(), 5);
+    EXPECT_LE(node.getElectionTimeout(),10);
+
+}
